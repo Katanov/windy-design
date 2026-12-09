@@ -1,0 +1,10 @@
+{
+  "name": "windy-design",
+  "version": "1.1.0",
+  "description": "Экраны Windy в Figma и нативное ревью Impeccable.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Windy Design",
+    "shortDescription": "От экрана до макета Windy"
+  }
+}

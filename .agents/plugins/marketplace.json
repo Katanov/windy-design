@@ -1,0 +1,20 @@
+{
+  "name": "windy-team",
+  "interface": {
+    "displayName": "Windy Team"
+  },
+  "plugins": [
+    {
+      "name": "windy-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

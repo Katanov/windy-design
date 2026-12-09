@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "windy-design",
+  "version": "1.1.0",
+  "description": "Сборка мобильных экранов Windy в Figma, нативное ревью Impeccable и передача макета разработке.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Windy Design",
+        "shortDescription": "От экрана до макета Windy",
+        "defaultPrompt": "Помоги подготовить экран Windy для выбранной платформы."
+      }
+    }
+  }
+}

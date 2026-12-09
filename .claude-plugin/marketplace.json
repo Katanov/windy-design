@@ -1,0 +1,16 @@
+{
+  "name": "windy-team",
+  "owner": {
+    "name": "Windy Team"
+  },
+  "plugins": [
+    {
+      "name": "windy-design",
+      "source": "./plugins/claude",
+      "description": "Экраны Windy и нативное ревью Impeccable."
+    }
+  ],
+  "metadata": {
+    "description": "Мобильный дизайн Windy для Claude Code."
+  }
+}

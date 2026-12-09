@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windy Design"
+  short_description: "Экраны Windy в Figma от идеи до передачи разработке"
+  default_prompt: "Используй $windy-design для работы над моим экраном Windy."
