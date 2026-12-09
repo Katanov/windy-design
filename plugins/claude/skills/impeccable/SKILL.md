@@ -14,6 +14,18 @@ Core principles:
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
 - Verify by looking at the rendered result at the sizes it ships at, and batch the checks: fix what one look shows before looking again, rather than screenshotting after every tweak.
 
+## Визуальная проверка макетов и реализации
+
+<!-- Правило добавлено командой Windy. -->
+
+**Перед правками** сохрани снимок всего экрана в целевом размере. В Figma получи рендер полного фрейма через Figma MCP. Для реализации сделай скриншот работающего интерфейса в нужном состоянии. Если правка затрагивает переносы, обрезку или адаптивные отступы, сохрани исходный кадр также на узком экране. Сначала рассмотри снимок глазами пользователя. Дочитай каждую подпись до последнего слова, проверь кадрирование изображений и сравни повторяющиеся карточки. В каждом замечании назови конкретные элементы и их видимое соотношение. Например, «обе линии начинаются правее первых букв соседних заголовков».
+
+**Сверь параметры с изображением.** Для каждого значимого отступа (`padding`, `gap`), размера и выравнивания найди две видимые границы, по которым его можно проверить. У разделителя отдельно посмотри на свободное место слева и справа и сравни оба конца линии с краями соседнего текста. При вложенных контейнерах оцени суммарный отступ на экране. Обычно достаточно визуального сравнения. Измеряй в пикселях, если причина расхождения остаётся неясной.
+
+**После правок** получи свежий снимок всего экрана в том же размере, состоянии и масштабе. Сопоставь один и тот же фрагмент на двух снимках. Опиши видимое изменение, например «последнее слово подписи теперь помещается целиком». Если меняются переносы, обрезка или адаптивные отступы, сделай такую же пару снимков на узком экране. Если ревью выполняет другой агент, передай ему соответствующие снимки.
+
+Когда снимок получить не удалось, укажи, какой экран, размер или этап остался без изображения и что фактически проверено. Если доступны только параметры слоёв или код, прямо скажи об этом. Если экран создаётся с нуля, укажи отсутствие исходного состояния и проверь первый работающий вариант по снимку.
+
 ## Setup
 
 1. Run `<skill-base-dir>/scripts/impeccable context` once per session, where `<skill-base-dir>` is the directory that contains this SKILL.md (the skill folder, not a plugin root two levels above it); keep cwd at the user's project. That base directory resolves every `.claude/skills/impeccable/scripts/impeccable <verb>` command in this skill and its references, and `.claude/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory. On a Windows shell without `sh`, call `.claude/skills/impeccable/scripts/impeccable.cmd` instead. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md, DESIGN.md, the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.

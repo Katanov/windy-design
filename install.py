@@ -11,6 +11,7 @@ import tempfile
 
 PACKAGE = Path(__file__).resolve().parent / "plugins" / "codex"
 NAMES = ("impeccable", "windy-design")
+VISUAL_CHECK_HEADING = "## Визуальная проверка макетов и реализации"
 
 
 def skill_name(folder):
@@ -43,6 +44,34 @@ def identify_existing(name, target, source):
                                  f"Отсутствует {relative}. Сохраните её отдельно перед заменой.")
 
 
+def add_visual_check_to_existing(skill):
+    source = (PACKAGE / "skills/impeccable/SKILL.md").read_text(encoding="utf-8")
+    start = source.index(VISUAL_CHECK_HEADING + "\n")
+    rule = source[start:source.index("\n## ", start)].strip()
+    document = (skill / "SKILL.md").resolve(strict=True)
+    original = document.read_bytes()
+    newline = "\r\n" if b"\r\n" in original else "\n"
+    text = original.decode("utf-8").replace("\r\n", "\n")
+    if rule in text:
+        return
+    if VISUAL_CHECK_HEADING in text.splitlines():
+        raise ValueError(f"{document}: раздел визуальной проверки изменён локально. "
+                         "Установите плагин Windy Design, чтобы использовать командную версию.")
+    before, heading, after = text.partition("\n## Setup\n")
+    if heading:
+        updated = before + "\n" + rule + "\n" + heading + after
+    else:
+        updated = text.rstrip("\n") + "\n\n" + rule + "\n"
+    with tempfile.TemporaryDirectory(dir=document.parent) as tmp:
+        staged = Path(tmp) / "SKILL.md"
+        staged.write_bytes(updated.replace("\n", newline).encode("utf-8"))
+        shutil.copymode(document, staged)
+        if document.read_bytes() != original:
+            raise ValueError(f"{document}: файл изменился во время установки. Повторите команду.")
+        os.replace(staged, document)
+    print(f"Добавлено правило визуальной проверки: {document}")
+
+
 def install(destination=None):
     roots = [destination] if destination else [
         Path.home() / ".agents" / "skills",
@@ -65,6 +94,8 @@ def install(destination=None):
             targets[name] = candidates[0]
             pending.append(name)
 
+    if "impeccable" not in pending:
+        add_visual_check_to_existing(targets["impeccable"])
     if pending:
         install_root.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=".windy-install-", dir=install_root) as tmp:
