@@ -14,6 +14,16 @@ Core principles:
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
 - Verify by looking at the rendered result at the sizes it ships at, and batch the checks: fix what one look shows before looking again, rather than screenshotting after every tweak.
 
+## Ревью для Windy Design
+
+<!-- Изменения команды Windy для совместной работы двух скиллов. -->
+
+В задачах Windy соблюдай [правила Windy Design](../windy-design/SKILL.md), включая ограничения для помощников. Приоритет имеют дизайн-система Windy для выбранной платформы и согласованные условия. Для встроенной проверки используй критерии Assessment A из [critique](reference/critique.md). До предложения оцени композицию, а перед показом проверь рендер каждого варианта и состояния. Для отдельной просьбы «только ревью» верни замечания без изменений. Не запускай другие сценарии создания макетов, внешнего поиска и генерации изображений в ходе встроенного ревью.
+
+Для нового экрана проверь целевую и минимальную поддерживаемую ширину. После любой правки сравни весь экран с исходником, даже если подробно проверял только сдвинутый элемент и соседей. Объясни исключения из Auto Layout. Укажи, что осталось непроверенным. Замена утверждённого текста и отступления от дизайн-системы требуют выбора менеджера.
+
+Для задач Windy генерация через Figma AI и Figma MCP запрещена. Если заказана генерация, действуй по №27. Сначала используй лучшую доступную встроенную модель GPT Image с максимальным качеством. Если она недоступна или не справилась, для Higgsfield предварительно согласуй модель, число генераций, стоимость каждой и общий расход кредитов. Автоматический запуск запасных генераторов и платных API исключён.
+
 ## Визуальная проверка макетов и реализации
 
 <!-- Правило добавлено командой Windy. -->
@@ -27,6 +37,8 @@ Core principles:
 Когда снимок получить не удалось, укажи, какой экран, размер или этап остался без изображения и что фактически проверено. Если доступны только параметры слоёв или код, прямо скажи об этом. Если экран создаётся с нуля, укажи отсутствие исходного состояния и проверь первый работающий вариант по снимку.
 
 ## Setup
+
+For Windy Design reviews, use the Windy review and visual checks above with the platform guidance and Assessment A. Skip the general new-work, redesign and asset generation workflows below for these reviews.
 
 1. Run `<skill-base-dir>/scripts/impeccable context` once per session, where `<skill-base-dir>` is the directory that contains this SKILL.md (the skill folder, not a plugin root two levels above it); keep cwd at the user's project. That base directory resolves every `.claude/skills/impeccable/scripts/impeccable <verb>` command in this skill and its references, and `.claude/skills/impeccable/scripts` is the fallback only when the runtime reports no base directory. On a Windows shell without `sh`, call `.claude/skills/impeccable/scripts/impeccable.cmd` instead. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md, DESIGN.md, the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
 2. Load the request's playbook: its Commands-table reference for an explicit/implied sub-command, or [reference/new-work.md](reference/new-work.md) for a new surface or replacement visual world. Inspect target and incumbent visual truth before editing. When the app cannot run, start with committed visual-regression goldens or screenshot fixtures; verify target and freshness against current tokens, CSS, components, or assets, resolve conflicts, and compare theme/variant captures.
